@@ -36,6 +36,7 @@ public class Main {
 		System.out.println("*** Comienza la ejecución ***");
 		
 		simpletron.execute();
+		simpletron.output();
 	} 
 	
 	

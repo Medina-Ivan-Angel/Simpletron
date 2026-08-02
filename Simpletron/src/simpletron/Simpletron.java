@@ -7,7 +7,7 @@ public class Simpletron {
 	
 	private int[] memory = new int[100];
 	private int accumulator 	    = 0;  // Registro acumulador
-	private int instructionCounter  = 0;  // Ubicacion de memoria que contiene la instruccion que se esta ejecutando
+	private int pc  				= 0;  // Ubicacion de memoria que contiene la instruccion que se esta ejecutando
 	private int operationCode       = 0;  // Operacion actual
 	private int operand			    = 0;  // ubicacion de memoria en la que operará la instruccion actual
 	private int instructionRegister = 0;  // Siguiente instruccion a ejecutar (de aca sale operand y operationCode)
@@ -51,7 +51,7 @@ public class Simpletron {
 		while(!is_exit) {
 			
 			//Buscamos el contenido de la siguiente instruccion a ejecutar
-			instructionRegister = memory[instructionCounter];
+			instructionRegister = memory[pc];
 			
 			//Extraemos el operando y el codigo de operacion
 			operationCode = instructionRegister / 100;
@@ -92,11 +92,45 @@ public class Simpletron {
 					break;
 			}
 			
-			instructionCounter++;
+			pc++;
 		}
 		
 	}
 	
+	public void output() {
+		
+		System.out.println("******************************************************");
+		System.out.println("----- REGISTROS ----- ");
+		System.out.println("- acumulador : " + accumulator);
+		System.out.println("- PC : " + pc);
+		System.out.println("- registro de instruccion : " + instructionRegister);
+		System.out.println("- codigo de operacion : " + operationCode);
+		System.out.println("- operando : " + operand);
+		System.out.println("******************************************************");
+		System.out.println("----- MEMORIA  -----");
+		
+		//Numeracion de Columnas
+		for(int i = 0; i < 10; i++) {
+			
+			System.out.print("      " + i);
+			
+		}
+		
+		System.out.println("");
+		
+		for(int i = 0; i < 10; i++) {
+			//Numeracion de filas
+			System.out.printf("%2d", i*10);
+			
+			// 1 fila = 10 posiciones de memoria
+			for(int f = i*10; f < (i+1)*10; f++) {
+				
+				System.out.printf(" %+05d ", memory[f]);
+			}
+			System.out.println("");
+		}
+		
+	}
 	
 	//Getters and Setters
 	
