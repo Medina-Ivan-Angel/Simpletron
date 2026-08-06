@@ -1,4 +1,4 @@
-package simpletron;
+package version_1;
 
 import java.util.Scanner;
 
